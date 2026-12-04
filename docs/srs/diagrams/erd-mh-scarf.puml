@@ -1,0 +1,405 @@
+@startuml
+title Entity Relationship Diagram (ERD) - MH SCARF E-Commerce Platform
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+
+package "Entitas Domain Aktif (Active Operational Entities)" {
+
+  entity "users" as users {
+    * id : bigint <<PK>>
+    --
+    * name : varchar(255)
+    * email : varchar(255) <<unique>>
+    email_verified_at : datetime
+    * password : varchar(255)
+    phone : varchar(255)
+    * role : varchar(20) = 'customer'
+    google_id : varchar(255) <<unique>>
+    remember_token : varchar(100)
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "categories" as categories {
+    * id : bigint <<PK>>
+    --
+    parent_id : bigint <<FK>>
+    * name : varchar(255)
+    * slug : varchar(255) <<unique>>
+    description : text
+    image : varchar(255)
+    * is_active : boolean = true
+    created_at : datetime
+    updated_at : datetime
+    deleted_at : datetime
+  }
+
+  entity "products" as products {
+    * id : bigint <<PK>>
+    --
+    * category_id : bigint <<FK>>
+    * name : varchar(255)
+    * slug : varchar(255) <<unique>>
+    * sku : varchar(255) <<unique>>
+    description : text
+    material : varchar(255)
+    care_instructions : text
+    * base_price : decimal(12,2)
+    compare_at_price : decimal(12,2)
+    * is_featured : boolean = false
+    * is_best_seller : boolean = false
+    * is_active : boolean = true
+    * rating_avg : decimal(3,2) = 0.00
+    * rating_count : integer = 0
+    created_at : datetime
+    updated_at : datetime
+    deleted_at : datetime
+  }
+
+  entity "product_variants" as product_variants {
+    * id : bigint <<PK>>
+    --
+    * product_id : bigint <<FK>>
+    * name : varchar(255)
+    * sku : varchar(255) <<unique>>
+    color_name : varchar(255)
+    color_hex : varchar(255)
+    size : varchar(255)
+    * additional_price : decimal(12,2) = 0.00
+    * stock_qty : integer = 0
+    * low_stock_threshold : integer = 5
+    weight_gram : integer
+    * is_active : boolean = true
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "product_images" as product_images {
+    * id : bigint <<PK>>
+    --
+    * product_id : bigint <<FK>>
+    variant_id : bigint <<FK>>
+    * image_path : varchar(255)
+    alt_text : varchar(255)
+    * sort_order : integer = 0
+    * is_primary : boolean = false
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "inventory_movements" as inventory_movements {
+    * id : bigint <<PK>>
+    --
+    * product_variant_id : bigint <<FK>>
+    * type : varchar(20) [in/out/adjustment/return]
+    * quantity : integer
+    reference_type : varchar(255)
+    reference_id : bigint
+    note : varchar(255)
+    created_by : bigint <<FK>>
+    * created_at : datetime
+  }
+
+  entity "carts" as carts {
+    * id : bigint <<PK>>
+    --
+    user_id : bigint <<FK, unique>>
+    session_id : varchar(255) <<unique>>
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "cart_items" as cart_items {
+    * id : bigint <<PK>>
+    --
+    * cart_id : bigint <<FK>>
+    * product_variant_id : bigint <<FK>>
+    * quantity : integer
+    * unit_price : decimal(12,2)
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "wishlists" as wishlists {
+    * id : bigint <<PK>>
+    --
+    * user_id : bigint <<FK>>
+    * product_id : bigint <<FK>>
+    * created_at : datetime
+  }
+
+  entity "addresses" as addresses {
+    * id : bigint <<PK>>
+    --
+    * user_id : bigint <<FK>>
+    label : varchar(255)
+    * recipient_name : varchar(255)
+    * phone : varchar(255)
+    * address_line : text
+    village : varchar(255)
+    district : varchar(255)
+    * city : varchar(255)
+    * province : varchar(255)
+    * postal_code : varchar(20)
+    notes : varchar(255)
+    * is_default : boolean = false
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "orders" as orders {
+    * id : bigint <<PK>>
+    --
+    * order_number : varchar(255) <<unique>>
+    * user_id : bigint <<FK>>
+    * status : varchar(20) = 'pending'
+    * payment_status : varchar(20) = 'pending'
+    * subtotal : decimal(12,2)
+    * discount_amount : decimal(12,2) = 0.00
+    * shipping_cost : decimal(12,2) = 0.00
+    * grand_total : decimal(12,2)
+    voucher_code : varchar(255)
+    * voucher_discount : decimal(12,2) = 0.00
+    * shipping_recipient_name : varchar(255)
+    * shipping_phone : varchar(255)
+    * shipping_address : text
+    * shipping_city : varchar(255)
+    * shipping_province : varchar(255)
+    * shipping_postal_code : varchar(20)
+    customer_note : text
+    placed_at : datetime
+    delivered_at : datetime
+    review_reminded_at : datetime
+    checkout_token : varchar(255)
+    checkout_fingerprint : varchar(255)
+    checkout_cart_fingerprint : varchar(255)
+    checkout_source : varchar(50)
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "order_items" as order_items {
+    * id : bigint <<PK>>
+    --
+    * order_id : bigint <<FK>>
+    * product_id : bigint <<FK>>
+    * product_variant_id : bigint <<FK>>
+    * product_name : varchar(255)
+    * variant_name : varchar(255)
+    * sku : varchar(255)
+    * unit_price : decimal(12,2)
+    * quantity : integer
+    * subtotal : decimal(12,2)
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "order_status_histories" as order_status_histories {
+    * id : bigint <<PK>>
+    --
+    * order_id : bigint <<FK>>
+    from_status : varchar(50)
+    * to_status : varchar(50)
+    reason : varchar(255)
+    actor_id : bigint <<FK>>
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "stock_reservations" as stock_reservations {
+    * id : bigint <<PK>>
+    --
+    order_item_id : bigint <<FK>>
+    * product_variant_id : bigint <<FK>>
+    * quantity : integer
+    * status : varchar(20) = 'pending'
+    * expires_at : datetime
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "payments" as payments {
+    * id : bigint <<PK>>
+    --
+    * order_id : bigint <<FK>>
+    * provider : varchar(50)
+    payment_method : varchar(50)
+    transaction_reference : varchar(255)
+    * amount : decimal(12,2)
+    * status : varchar(20) = 'pending'
+    paid_at : datetime
+    metadata : json
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "payment_initialization_attempts" as payment_initialization_attempts {
+    * id : bigint <<PK>>
+    --
+    * order_id : bigint <<FK>>
+    * attempt_number : integer
+    * idempotency_key : varchar(255) <<unique>>
+    * request_fingerprint : varchar(255)
+    * status : varchar(50) = 'processing'
+    lease_expires_at : datetime
+    payment_id : bigint <<FK>>
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "shipments" as shipments {
+    * id : bigint <<PK>>
+    --
+    * order_id : bigint <<FK, unique>>
+    * courier : varchar(255)
+    courier_code : varchar(50)
+    service : varchar(255)
+    tracking_number : varchar(255)
+    * shipping_cost : decimal(12,2) = 0.00
+    destination_id : integer
+    weight_gram : integer
+    estimated_delivery : varchar(100)
+    * status : varchar(50) = 'pending'
+    shipped_at : datetime
+    delivered_at : datetime
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "reviews" as reviews {
+    * id : bigint <<PK>>
+    --
+    * product_id : bigint <<FK>>
+    * user_id : bigint <<FK>>
+    * order_item_id : bigint <<FK, unique>>
+    * rating : integer
+    title : varchar(255)
+    comment : text
+    photo_path : varchar(255)
+    * is_verified_purchase : boolean = false
+    * is_published : boolean = true
+    created_at : datetime
+    updated_at : datetime
+    deleted_at : datetime
+  }
+
+  entity "vouchers" as vouchers {
+    * id : bigint <<PK>>
+    --
+    * code : varchar(100) <<unique>>
+    * type : varchar(30)
+    * value : decimal(12,2)
+    min_order_amount : decimal(12,2)
+    max_discount_amount : decimal(12,2)
+    usage_limit : integer
+    usage_limit_per_user : integer
+    * used_count : integer = 0
+    starts_at : datetime
+    expires_at : datetime
+    * is_active : boolean = true
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "voucher_usages" as voucher_usages {
+    * id : bigint <<PK>>
+    --
+    * voucher_id : bigint <<FK>>
+    * user_id : bigint <<FK>>
+    * order_id : bigint <<FK>>
+    * discount_amount : decimal(12,2)
+    * created_at : datetime
+  }
+}
+
+package "Entitas Rencana / Dormant (Planned Entities - Not in Active Flow)" #EEEEEE {
+  entity "banners" as banners {
+    * id : bigint <<PK>>
+    --
+    * title : varchar(255)
+    subtitle : varchar(255)
+    * image_path : varchar(255)
+    button_text : varchar(255)
+    button_url : varchar(255)
+    starts_at : datetime
+    ends_at : datetime
+    * sort_order : integer = 0
+    * is_active : boolean = true
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "notifications" as notifications {
+    * id : bigint <<PK>>
+    --
+    * user_id : bigint <<FK>>
+    * type : varchar(255)
+    * title : varchar(255)
+    * message : text
+    data : text
+    read_at : datetime
+    created_at : datetime
+    updated_at : datetime
+  }
+
+  entity "product_views" as product_views {
+    * id : bigint <<PK>>
+    --
+    user_id : bigint <<FK>>
+    * product_id : bigint <<FK>>
+    session_id : varchar(255)
+    * created_at : datetime
+  }
+}
+
+' Relasi dan Kardinalitas Entitas Aktif
+categories ||--o{ categories : "parent_id"
+categories ||--o{ products : "category_id"
+products ||--|{ product_variants : "product_id"
+products ||--o{ product_images : "product_id"
+product_variants ||--o{ product_images : "variant_id"
+product_variants ||--o{ inventory_movements : "product_variant_id"
+users ||--o{ inventory_movements : "created_by"
+
+users ||--o{ addresses : "user_id"
+users ||--o| carts : "user_id (1:0..1)"
+users ||--o{ wishlists : "user_id"
+products ||--o{ wishlists : "product_id"
+
+carts ||--o{ cart_items : "cart_id"
+product_variants ||--o{ cart_items : "product_variant_id"
+
+users ||--o{ orders : "user_id"
+orders ||--|{ order_items : "order_id"
+products ||--o{ order_items : "product_id"
+product_variants ||--o{ order_items : "product_variant_id"
+
+orders ||--|{ order_status_histories : "order_id"
+users ||--o{ order_status_histories : "actor_id"
+
+order_items ||--o| stock_reservations : "order_item_id"
+product_variants ||--o{ stock_reservations : "product_variant_id"
+
+orders ||--o{ payments : "order_id"
+orders ||--o{ payment_initialization_attempts : "order_id"
+payments ||--o{ payment_initialization_attempts : "payment_id"
+
+orders ||--|| shipments : "order_id (1:1)"
+
+products ||--o{ reviews : "product_id"
+users ||--o{ reviews : "user_id"
+order_items ||--o| reviews : "order_item_id (1:1)"
+
+vouchers ||--o{ voucher_usages : "voucher_id"
+users ||--o{ voucher_usages : "user_id"
+orders ||--o{ voucher_usages : "order_id"
+
+' Relasi Entitas Rencana / Dormant
+users ||--o{ notifications : "user_id"
+users ||--o{ product_views : "user_id"
+products ||--o{ product_views : "product_id"
+
+@enduml

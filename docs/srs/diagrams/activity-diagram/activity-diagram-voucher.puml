@@ -1,0 +1,58 @@
+@startuml
+title Activity Diagram Menerapkan Voucher Promo (UC-14)
+|Aktor|
+start
+:Memasukkan kode voucher pada kolom voucher\ndi halaman checkout;
+:Menekan tombol "Terapkan";
+|Sistem|
+:Memvalidasi kepemilikan alamat serta memuat\nsubtotal dan berat terkini (CheckoutService);
+:Memverifikasi token kuotasi ongkir (ShippingService);
+if (Token kuotasi tidak valid / kedaluwarsa?) then (ya)
+  :Menampilkan pesan "Data ongkir perlu diperbarui"\ndan meminta pemilihan kurir ulang;
+  stop
+endif
+:Mencari kode voucher di basis data (VoucherService);
+if (Kode tidak ditemukan?) then (ya)
+  :Menampilkan pesan "Kode voucher tidak valid"\ntanpa mengubah total pesanan;
+  |Aktor|
+  :Mencoba kode lain atau melanjutkan tanpa voucher;
+  stop
+endif
+|Sistem|
+:Memvalidasi status aktif dan periode berlaku;
+if (Voucher nonaktif / kedaluwarsa?) then (ya)
+  :Menampilkan pesan "Voucher telah kedaluwarsa";
+  |Aktor|
+  :Mencoba kode lain;
+  stop
+endif
+|Sistem|
+:Memvalidasi kuota total dan batas pemakaian per pengguna;
+if (Kuota habis?) then (ya)
+  :Menampilkan pesan\n"Voucher telah habis kuota penggunaannya";
+  |Aktor|
+  :Mencoba kode lain;
+  stop
+endif
+|Sistem|
+:Memvalidasi syarat minimum belanja;
+if (Minimum belanja tidak terpenuhi?) then (ya)
+  :Menampilkan pesan\n"Minimum belanja Rp [jumlah] untuk voucher ini";
+  |Aktor|
+  :Menambah item atau melanjutkan tanpa voucher;
+  stop
+endif
+|Sistem|
+:Menghitung potongan sesuai tipe voucher\n(percentage + batas maksimum, fixed, free_shipping);
+:Memperbarui rincian biaya pesanan;
+:Menampilkan potongan dan nama voucher yang diterapkan;
+|Aktor|
+if (Melepas voucher?) then (ya)
+  :Menekan tombol lepas voucher;
+  |Sistem|
+  :Menghapus potongan dan menampilkan\nrincian biaya asli tanpa voucher;
+endif
+|Aktor|
+:Melanjutkan proses checkout;
+stop
+@enduml

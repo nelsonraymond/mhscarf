@@ -1,0 +1,93 @@
+@startuml
+title UC 19 — Melacak Resi Pengiriman
+
+
+
+actor Customer
+participant "Antarmuka Aplikasi" as UI
+participant "OrderController" as OrderController
+participant "ShipmentTrackingService" as TrackingService
+database Database as DB
+participant Cache
+participant "RajaOngkirClient" as RajaOngkirClient
+actor "Komerce / RajaOngkir API" as ShippingAPI
+
+== Membuka detail pesanan yang telah dikirim ==
+
+Customer -> UI: Membuka detail pesanan\n(status shipped atau lebih lanjut)
+UI -> OrderController: GET /orders/{order}
+activate OrderController
+OrderController -> DB: Mengambil data pesanan dan pengiriman
+DB --> OrderController: Data pesanan dan shipment (kurir, layanan, AWB)
+OrderController --> UI: Detail pesanan dan data pengiriman
+
+alt AWB belum tersedia (Alur Alternatif 1)
+    UI --> Customer: Menampilkan pesan "Pesanan belum diproses pengiriman.\nSilakan hubungi admin untuk informasi lebih lanjut"
+  
+
+else AWB tersedia
+    UI --> Customer: Menampilkan detail pesanan, data pengiriman\n(kurir, layanan, AWB), dan tombol "Lacak Pengiriman"
+
+    == Menekan tombol Lacak Pengiriman ==
+
+    Customer -> UI: Menekan tombol "Lacak Pengiriman"
+    UI -> OrderController: Meminta pelacakan resi
+    OrderController -> TrackingService: trackShipment(shipment)
+    activate TrackingService
+
+    TrackingService -> Cache: Memeriksa cache pelacakan berdasarkan\nAWB, kode kurir, dan 5 digit terakhir telepon penerima
+    Cache --> TrackingService: Status cache dan cooldown
+
+    alt Cache tersedia dan cooldown 5 menit belum lewat (Alur Alternatif 2)
+        TrackingService -> Cache: Memuat data tracking dari cache
+        Cache --> TrackingService: Snapshot data tracking
+        TrackingService --> OrderController: Data tracking (dari cache)
+        OrderController --> UI: Riwayat perjalanan paket
+        UI --> Customer: Menampilkan riwayat perjalanan paket\n(status, lokasi, tanggal/waktu per pembaruan)
+
+    else Cache tidak tersedia atau cooldown telah berakhir
+        TrackingService -> RajaOngkirClient: trackWaybill(AWB, kode kurir, 5 digit terakhir telepon)
+        activate RajaOngkirClient
+        RajaOngkirClient -> ShippingAPI: POST /track/waybill
+        ShippingAPI --> RajaOngkirClient: Response tracking
+
+        alt API berhasil dan AWB ditemukan (Alur Utama)
+            RajaOngkirClient --> TrackingService: Hasil tracking
+            TrackingService -> Cache: Menyimpan hasil tracking dengan cooldown 5 menit
+            Cache --> TrackingService: Konfirmasi penyimpanan
+            TrackingService --> OrderController: Data tracking (dari API)
+            OrderController --> UI: Riwayat perjalanan paket
+            UI --> Customer: Menampilkan riwayat perjalanan paket\n(status, lokasi, tanggal/waktu per pembaruan)
+
+        else API gagal merespons atau rate limit tercapai (Alur Alternatif 3)
+            RajaOngkirClient --> TrackingService: Kegagalan API / rate limit
+            TrackingService --> OrderController: Status layanan tidak tersedia
+            OrderController --> UI: Pesan kegagalan
+            UI --> Customer: Menampilkan pesan "Informasi pelacakan sementara tidak tersedia.\nSilakan coba lagi dalam beberapa menit"
+
+        else Nomor AWB tidak ditemukan (Alur Alternatif 4)
+            RajaOngkirClient --> TrackingService: AWB tidak ditemukan
+            TrackingService --> OrderController: Status resi tidak ditemukan
+            OrderController --> UI: Pesan kegagalan
+            UI --> Customer: Menampilkan pesan "Nomor resi tidak ditemukan pada sistem kurir.\nSilakan hubungi admin untuk verifikasi"
+            note right of UI
+                Riwayat perjalanan
+                tidak ditampilkan.
+            end note
+        end
+
+        deactivate RajaOngkirClient
+    end
+
+    deactivate TrackingService
+end
+
+deactivate OrderController
+
+note over TrackingService,Cache
+Cache digunakan untuk membatasi pemanggilan API ekspedisi.
+Jika cache tersedia dan cooldown 5 menit belum lewat,
+data dimuat dari cache tanpa memanggil API.
+end note
+
+@enduml

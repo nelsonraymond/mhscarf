@@ -737,11 +737,6 @@
 
                 updatePrice(price);
 
-                if (stockText) {
-                    stockText.textContent = stock > 0
-                        ? 'Stok varian ini: ' + stock + ' pcs'
-                        : 'Stok varian ini habis';
-                }
 
                 if (quantityHint) {
                     quantityHint.textContent =

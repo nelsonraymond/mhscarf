@@ -1,0 +1,31 @@
+@startuml
+title Activity Diagram Membaca Panduan dan FAQ (UC-04)
+|Aktor|
+start
+:Membuka halaman /faq dari menu navigasi\natau tautan bantuan;
+|Sistem|
+:Memproses permintaan melalui Route::view\n(tanpa controller, model, dan query basis data);
+:Merender tampilan Blade FAQ statis menjadi HTML;
+:Menampilkan daftar pertanyaan dalam format accordion;
+if (Daftar FAQ kosong?) then (ya)
+  :Menampilkan pesan "Belum ada FAQ tersedia"\ndan informasi kontak admin;
+  |Aktor|
+  :Menghubungi admin atau membuka menu lain;
+  stop
+endif
+|Aktor|
+repeat
+  :Memilih / mengklik pertanyaan yang ingin dibaca;
+  |Sistem|
+  :Memperluas bagian pertanyaan dan\nmenampilkan jawaban lengkap;
+  |Aktor|
+  :Membaca jawaban;
+repeat while (Masih ada pertanyaan lain?) is (ya) not (tidak)
+if (Jawaban yang dicari tidak ditemukan?) then (ya)
+  |Sistem|
+  :Menyediakan tautan ke halaman kontak\natau informasi admin;
+  |Aktor|
+  :Menghubungi admin secara manual;
+endif
+stop
+@enduml

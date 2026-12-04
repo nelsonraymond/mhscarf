@@ -1,0 +1,20 @@
+@startuml
+title Activity Diagram Logout Pelanggan (UC-11)
+|Aktor|
+start
+:Menekan tombol / menu "Logout"\npada halaman akun atau navigasi;
+|Sistem|
+:Menerima permintaan logout (CustomerAuthController);
+if (Sesi autentikasi masih valid?) then (ya)
+  :Auth::logout()\nmembersihkan status autentikasi;
+  :Session::invalidate()\nmenghapus seluruh data sesi;
+  :Session::regenerateToken()\nmenerbitkan token CSRF baru;
+else (tidak)
+  :Tidak menampilkan pesan kesalahan\n(sesi sudah tidak valid);
+endif
+:Mengarahkan pengguna ke halaman publik (beranda);
+
+|Aktor|
+:Berada di halaman publik dan dapat\nmelanjutkan penjelajahan sebagai tamu;
+stop
+@enduml

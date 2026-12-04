@@ -1,0 +1,42 @@
+@startuml
+title Activity Diagram Menghitung Tarif Ongkir Real-time (UC-13)
+|Aktor|
+start
+:Memilih alamat pengiriman pada halaman checkout;
+|Sistem|
+:Memvalidasi kelengkapan alamat tujuan\n(kecamatan / ID destinasi);
+if (Alamat belum lengkap?) then (ya)
+  :Menampilkan pesan validasi\n"Alamat pengiriman belum lengkap";
+  |Aktor|
+  :Melengkapi alamat, lalu mengulang pemilihan alamat;
+  stop
+endif
+|Sistem|
+:Menghitung berat paket total berdasarkan item pesanan\n(bilangan bulat, minimal 1 gram);
+|Aktor|
+:Memicu perhitungan ongkir\n(tombol hitung / perubahan alamat tujuan);
+|Sistem|
+:Memanggil API Komerce/RajaOngkir V2\n(asal: Maguwoharjo 55282, tujuan, berat);
+if (API gagal merespons / rate limit?) then (ya)
+  :Menampilkan pesan fallback\n"Layanan perhitungan ongkir sedang tidak tersedia.\nSilakan coba lagi beberapa saat";
+  |Aktor|
+  :Mencoba kembali atau membatalkan checkout;
+  stop
+endif
+|Sistem|
+:Menormalisasi hasil dan menyaring tarif bernilai 0;
+if (Tidak ada kurir melayani rute tujuan?) then (ya)
+  :Menampilkan pesan\n"Belum ada kurir yang tersedia untuk tujuan ini";
+  |Aktor|
+  :Mengganti alamat atau membatalkan checkout;
+  stop
+endif
+:Menerbitkan token kuotasi pengiriman terenkripsi\n(TTL 15 menit; memuat tarif, berat,\nsidik jari keranjang, dan waktu kedaluwarsa);
+:Menampilkan opsi kurir sebagai radio button\n(tarif dan estimasi hari);
+|Aktor|
+:Memilih salah satu opsi pengiriman;
+|Sistem|
+:Mengikat opsi terpilih dan token kuotasi\npada sesi checkout untuk verifikasi server;
+
+stop
+@enduml

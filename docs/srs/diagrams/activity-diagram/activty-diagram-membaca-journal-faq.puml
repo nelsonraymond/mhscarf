@@ -1,26 +1,28 @@
 @startuml
-title Activity Diagram - Membaca Artikel Journal dan Panduan FAQ
-skinparam shadowing false
-skinparam defaultFontName Arial
-
-|Pengguna (Guest/Customer)|
+title Activity Diagram Membaca Artikel Jurnal Fashion (UC-03)
+|Aktor|
 start
-:Membuka halaman Journal atau halaman FAQ dari menu navigasi;
-
+:Membuka halaman Journal dari menu navigasi;
 |Sistem|
-:Menampilkan daftar konten (artikel Journal atau pertanyaan FAQ);
-if (Daftar konten berisi?) then (ya)
-  |Pengguna (Guest/Customer)|
-  :Memilih artikel atau mengklik pertanyaan yang ingin dibaca;
-  |Sistem|
-  if (Konten terpilih ditemukan?) then (ya)
-    :Menampilkan isi lengkap artikel atau jawaban pertanyaan;
-  else (tidak)
-    :Menampilkan pesan "Konten tidak tersedia" dan mengembalikan ke daftar;
-  endif
-else (tidak)
-  :Menampilkan empty state dan saran menghubungi admin;
+:Menampilkan daftar artikel Journal\n(judul, cuplikan, dan tanggal publikasi);
+if (Daftar artikel kosong?) then (ya)
+  :Menampilkan pesan "Belum ada artikel tersedia";
+  |Aktor|
+  :Kembali ke beranda atau memilih menu lain;
+  stop
 endif
-
+|Aktor|
+:Memilih salah satu artikel dari daftar (slug);
+|Sistem|
+:Mencari artikel pada konfigurasi aplikasi\n(JournalController, bukan dari basis data);
+if (Slug artikel tidak ditemukan?) then (ya)
+  :Menampilkan halaman kesalahan 404\n"Artikel tidak tersedia";
+  :Mengarahkan kembali ke daftar Journal;
+  stop
+endif
+:Mengambil produk aktif yang relevan dari basis data;
+:Menampilkan konten lengkap artikel\n(judul, isi, gambar, tanggal) beserta produk terkait;
+|Aktor|
+:Membaca isi artikel hingga selesai;
 stop
 @enduml
