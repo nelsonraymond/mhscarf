@@ -17,7 +17,6 @@
 
         {{-- Page header --}}
         <div class="mb-8">
-            <p class="text-[11px] uppercase tracking-[0.2em] text-pink-mauve font-semibold mb-1">Akun Saya</p>
             <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink">Daftar Keinginan</h1>
             <p class="text-sm text-muted mt-1.5">
                 Simpan produk hijab yang Anda sukai untuk dibeli nanti
@@ -29,11 +28,6 @@
         @if ($wishlists->isEmpty())
             {{-- Empty state with CTA back to the catalog --}}
             <div class="bg-white rounded-2xl border border-line p-10 sm:p-12 text-center max-w-lg mx-auto shadow-card">
-                <div class="w-16 h-16 rounded-full bg-pink-soft/40 text-pink-deep flex items-center justify-center mx-auto mb-4">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 20s-7-4.6-9.2-9A5.2 5.2 0 0112 6.5 5.2 5.2 0 0121.2 11C19 15.4 12 20 12 20z"/>
-                    </svg>
-                </div>
                 <h2 class="font-display text-xl font-bold text-ink">Wishlist Anda Masih Kosong</h2>
                 <p class="text-sm text-muted mt-1.5 mb-6">Tandai hijab favorit dengan ikon hati untuk menyimpannya di sini.</p>
                 <a href="{{ route('shop.index') }}"

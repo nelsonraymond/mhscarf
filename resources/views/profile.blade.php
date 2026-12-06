@@ -87,9 +87,7 @@
             {{-- Pesanan --}}
             <a href="{{ route('orders.index') }}"
                 class="group touch-manipulation relative flex items-center gap-4 p-4 sm:p-5 sm:flex-col sm:items-stretch sm:gap-0 rounded-2xl border border-line bg-white shadow-card transition duration-300 active:scale-[0.98] active:border-pink-deep [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-pink-deep [@media(hover:hover)]:hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-deep">
-                <div class="w-11 h-11 shrink-0 sm:self-start rounded-xl bg-pink-soft/40 text-pink-deep flex items-center justify-center transition-colors group-active:bg-pink-deep group-active:text-white [@media(hover:hover)]:group-hover:bg-pink-deep [@media(hover:hover)]:group-hover:text-white">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                </div>
+                
                 <div class="flex-1 min-w-0 sm:mt-4">
                     <span class="block text-sm font-semibold text-ink">Pesanan Saya</span>
                     <span class="text-xs text-muted mt-0.5 block">Riwayat transaksi &amp; status paket</span>
@@ -104,12 +102,7 @@
             {{-- Alamat --}}
             <a href="{{ route('addresses.index') }}"
                 class="group touch-manipulation relative flex items-center gap-4 p-4 sm:p-5 sm:flex-col sm:items-stretch sm:gap-0 rounded-2xl border border-line bg-white shadow-card transition duration-300 active:scale-[0.98] active:border-pink-deep [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-pink-deep [@media(hover:hover)]:hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-deep">
-                <div class="w-11 h-11 shrink-0 sm:self-start rounded-xl bg-pink-soft/40 text-pink-deep flex items-center justify-center transition-colors group-active:bg-pink-deep group-active:text-white [@media(hover:hover)]:group-hover:bg-pink-deep [@media(hover:hover)]:group-hover:text-white">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                </div>
+                
                 <div class="flex-1 min-w-0 sm:mt-4">
                     <span class="block text-sm font-semibold text-ink">Alamat</span>
                     <span class="text-xs text-muted mt-0.5 block">Kelola alamat pengiriman pesanan</span>
@@ -124,9 +117,7 @@
             {{-- Wishlist --}}
             <a href="{{ route('wishlist.index') }}"
                 class="group touch-manipulation relative flex items-center gap-4 p-4 sm:p-5 sm:flex-col sm:items-stretch sm:gap-0 rounded-2xl border border-line bg-white shadow-card transition duration-300 active:scale-[0.98] active:border-pink-deep [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-pink-deep [@media(hover:hover)]:hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-deep">
-                <div class="w-11 h-11 shrink-0 sm:self-start rounded-xl bg-pink-soft/40 text-pink-deep flex items-center justify-center transition-colors group-active:bg-pink-deep group-active:text-white [@media(hover:hover)]:group-hover:bg-pink-deep [@media(hover:hover)]:group-hover:text-white">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20s-7-4.6-9.2-9A5.2 5.2 0 0112 6.5 5.2 5.2 0 0121.2 11C19 15.4 12 20 12 20z"/></svg>
-                </div>
+                
                 <div class="flex-1 min-w-0 sm:mt-4">
                     <span class="block text-sm font-semibold text-ink">Wishlist Saya</span>
                     <span class="text-xs text-muted mt-0.5 block">Koleksi hijab yang Anda favoritkan</span>

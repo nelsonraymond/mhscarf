@@ -35,12 +35,10 @@
 
     @if($addresses->isEmpty())
         <div class="bg-white rounded-2xl border border-line p-10 text-center shadow-card">
-            <div class="w-16 h-16 mx-auto rounded-full bg-cream border border-line flex items-center justify-center text-2xl text-pink-deep mb-4">
-                📍
-            </div>
+            
             <h2 class="font-display text-xl font-bold text-ink mb-2">Belum Ada Alamat Tersimpan</h2>
             <p class="text-sm text-muted max-w-md mx-auto mb-6">
-                Tambahkan alamat pengiriman utama Anda untuk mempercepat proses pemesanan hijab favorit Anda di MH Scarf Store.
+                Tambahkan alamat pengiriman utama Anda untuk mempercepat proses pemesanan hijab favorit Anda di MH Scarf.
             </p>
             <a href="{{ route('addresses.create') }}"
                 class="inline-flex items-center px-5 py-2.5 bg-pink-deep hover:bg-pink-mauve text-white text-sm font-medium rounded-xl transition">

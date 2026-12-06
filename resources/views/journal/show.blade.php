@@ -98,7 +98,7 @@
         <section class="border-y border-line/60 bg-surface/50 py-14 sm:py-16 md:py-20" aria-labelledby="journal-products-h">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <h2 id="journal-products-h" class="text-center text-xl font-normal uppercase tracking-[0.25em] text-ink/80 sm:text-2xl">
-                    Pilihan untuk Gaya Ini
+                    CHOICES FOR THIS STYLE
                 </h2>
 
                 <div class="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:gap-5 lg:grid-cols-4 lg:gap-6">
@@ -119,9 +119,8 @@
     {{-- More stories --}}
     <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 md:py-20 lg:px-8" aria-labelledby="journal-more-h">
         <div class="mx-auto max-w-2xl text-center">
-            <p class="text-[10px] uppercase tracking-[0.3em] text-pink-mauve">The MH Journal</p>
             <h2 id="journal-more-h" class="mt-3 text-xl font-normal uppercase tracking-[0.2em] text-ink/80 sm:text-2xl">
-                Cerita Lainnya
+                MORE STORIES
             </h2>
         </div>
 

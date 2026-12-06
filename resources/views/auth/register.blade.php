@@ -8,7 +8,7 @@
 
     <main class="flex min-h-[100svh] w-full flex-col items-center justify-center bg-cream px-4 py-10">
 
-        <a href="{{ route('home') }}" class="mb-6 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-deep" aria-label="MH Scarf Store beranda">
+        <a href="{{ route('home') }}" class="mb-6 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-deep" aria-label="MH Scarf beranda">
             <span class="font-display text-lg font-bold uppercase tracking-[0.18em] text-ink">MH Scarf</span>
         </a>
 
@@ -93,7 +93,7 @@
         </div>
 
         <p class="mt-6 max-w-[400px] text-center text-[11px] leading-5 text-muted/80">
-            Dengan mendaftar, Anda menyetujui Syarat &amp; Ketentuan dan Kebijakan Privasi MH Scarf Store.
+            Dengan mendaftar, Anda menyetujui Syarat &amp; Ketentuan dan Kebijakan Privasi MH Scarf.
         </p>
     </main>
 

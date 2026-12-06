@@ -19,7 +19,6 @@
         </nav>
 
         <div class="mb-8">
-            <p class="text-[11px] uppercase tracking-[0.2em] text-pink-mauve font-semibold mb-1">Pengaturan Akun</p>
             <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink">Edit Profil</h1>
             <p class="text-sm text-muted mt-1.5">Perbarui data pribadi dan kata sandi akun Anda.</p>
         </div>
@@ -43,9 +42,6 @@
             {{-- Data pribadi --}}
             <section class="bg-white rounded-2xl border border-line p-5 sm:p-7 shadow-card" aria-labelledby="pf-personal-h">
                 <div class="flex items-center gap-2.5 pb-4 border-b border-line mb-5">
-                    <span class="w-8 h-8 rounded-lg bg-pink-soft/40 text-pink-deep flex items-center justify-center" aria-hidden="true">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
-                    </span>
                     <h2 id="pf-personal-h" class="font-display text-base font-bold text-ink">Data Pribadi</h2>
                 </div>
 
@@ -81,9 +77,6 @@
             {{-- Keamanan --}}
             <section class="bg-white rounded-2xl border border-line p-5 sm:p-7 shadow-card" aria-labelledby="pf-security-h">
                 <div class="flex items-center gap-2.5 pb-4 border-b border-line mb-5">
-                    <span class="w-8 h-8 rounded-lg bg-pink-soft/40 text-pink-deep flex items-center justify-center" aria-hidden="true">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
-                    </span>
                     <div>
                         <h2 id="pf-security-h" class="font-display text-base font-bold text-ink">Keamanan</h2>
                         <p class="text-xs text-muted">Kosongkan bila tidak ingin mengganti kata sandi.</p>

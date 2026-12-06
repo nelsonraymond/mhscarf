@@ -8,14 +8,14 @@
 
     <main class="flex min-h-[100svh] w-full flex-col items-center justify-center bg-cream px-4 py-10">
 
-        <a href="{{ route('home') }}" class="mb-6 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-deep" aria-label="MH Scarf Store beranda">
+        <a href="{{ route('home') }}" class="mb-6 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-deep" aria-label="MH Scarf beranda">
             <span class="font-display text-lg font-bold uppercase tracking-[0.18em] text-ink">MH Scarf</span>
         </a>
 
         <div class="w-full max-w-[400px] rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-8">
 
             <h1 class="font-display text-2xl font-bold text-ink">Kata sandi baru</h1>
-            <p class="mt-1 text-sm text-muted">Buat kata sandi baru untuk akun MH Scarf Store Anda.</p>
+            <p class="mt-1 text-sm text-muted">Buat kata sandi baru untuk akun MH Scarf Anda.</p>
 
             <form method="POST" action="{{ route('password.update') }}" class="mt-6 space-y-4" novalidate>
                 @csrf

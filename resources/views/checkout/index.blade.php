@@ -48,7 +48,6 @@
                     <section class="bg-white rounded-2xl border border-line p-5 sm:p-6 shadow-card" aria-labelledby="co-address-h">
                         <div class="flex items-center justify-between pb-4 border-b border-line mb-5 gap-3 flex-wrap">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-7 h-7 rounded-full bg-pink-deep/15 text-pink-deep flex items-center justify-center text-xs font-bold" aria-hidden="true">1</span>
                                 <h2 id="co-address-h" class="font-semibold text-base text-ink">Alamat Pengiriman</h2>
                             </div>
                             <a href="{{ route('addresses.create', ['redirect_to' => route('checkout.index')]) }}"
@@ -107,19 +106,11 @@
                     <!-- 2. Shipping Quote -->
                     <section class="bg-white rounded-2xl border border-line p-5 sm:p-6 shadow-card" aria-labelledby="co-shipping-h">
                         <div class="flex items-center gap-2.5 pb-4 border-b border-line mb-5">
-                            <span class="w-7 h-7 rounded-full bg-pink-deep/15 text-pink-deep flex items-center justify-center text-xs font-bold" aria-hidden="true">2</span>
                             <h2 id="co-shipping-h" class="font-semibold text-base text-ink">Kurir dan Ongkos Kirim</h2>
                         </div>
 
                         <div class="space-y-4">
                             <p class="text-xs text-muted">Tarif dihitung dari alamat dan berat seluruh produk di keranjang.</p>
-                            @if ($shippingWeight)
-                                <p class="text-xs text-muted">Berat paket: <strong class="text-ink">{{ number_format($shippingWeight, 0, ',', '.') }} gram</strong></p>
-                            @endif
-                            <div id="shipping-message" role="status" aria-live="polite"
-                                class="rounded-lg bg-cream px-3 py-2 text-xs text-muted {{ $shippingWeightError ? 'text-rose-600' : 'hidden' }}">
-                                {{ $shippingWeightError }}
-                            </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label for="shipping-destination" class="block text-xs font-medium text-muted mb-1">Kelurahan / tujuan terverifikasi</label>
@@ -151,7 +142,6 @@
                     <!-- 3. Customer Note -->
                     <section class="bg-white rounded-2xl border border-line p-5 sm:p-6 shadow-card" aria-labelledby="co-note-h">
                         <div class="flex items-center gap-2.5 pb-4 border-b border-line mb-4">
-                            <span class="w-7 h-7 rounded-full bg-pink-deep/15 text-pink-deep flex items-center justify-center text-xs font-bold" aria-hidden="true">3</span>
                             <h2 id="co-note-h" class="font-semibold text-base text-ink">Catatan Pesanan <span class="font-normal text-muted text-sm">(Opsional)</span></h2>
                         </div>
 
@@ -282,21 +272,7 @@
                             </p>
                         </div>
 
-                        <!-- Trust Features -->
-                        <div class="pt-4 border-t border-line space-y-2 text-xs text-muted">
-                            <div class="flex items-center gap-2">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-                                <span>Stok produk dikunci otomatis saat pemesanan</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-                                <span>Rincian produk &amp; harga tersimpan permanen (snapshot)</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-                                <span>Perhitungan harga &amp; stok diverifikasi server-side</span>
-                            </div>
-                        </div>
+                       
                     </div>
                 </aside>
             </div>
@@ -693,7 +669,6 @@
                 });
                 renderQuotes(validQuotes);
                 setShippingMessage(validQuotes.length
-                    ? 'Berat paket: ' + Number(data.weight_gram).toLocaleString('id-ID') + ' gram.'
                     : 'Tidak ada tarif ongkir valid untuk rute ini. Coba kurir lain.', validQuotes.length === 0);
             } catch (error) {
                 if (requestId !== shippingRequestId) return;

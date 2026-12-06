@@ -7,7 +7,7 @@
 
     <main class="flex min-h-[100svh] w-full flex-col items-center justify-center bg-cream px-4 py-10">
 
-        <a href="{{ route('home') }}" class="mb-6 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-deep" aria-label="MH Scarf Store beranda">
+        <a href="{{ route('home') }}" class="mb-6 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-deep" aria-label="MH Scarf beranda">
             <span class="font-display text-lg font-bold uppercase tracking-[0.18em] text-ink">MH Scarf</span>
         </a>
 

@@ -177,23 +177,6 @@
                     @endif
                 </div>
 
-                {{-- Stock status --}}
-                <div id="pd-stock-row" class="mt-4 text-xs" aria-live="polite">
-                    @if ($totalStock > 0)
-                        <span class="inline-flex items-center gap-2 text-emerald-700">
-                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                            <span id="pd-stock-text">
-                                Stok tersedia — {{ $totalStock }} pcs siap kirim
-                            </span>
-                        </span>
-                    @else
-                        <span class="inline-flex items-center gap-2 text-muted">
-                            <span class="h-1.5 w-1.5 rounded-full bg-gray-400"></span>
-                            <span id="pd-stock-text">Stok sedang habis</span>
-                        </span>
-                    @endif
-                </div>
-
                 {{-- =================================================
                      PURCHASE CONTROLS
                 ================================================== --}}
@@ -737,11 +720,6 @@
 
                 updatePrice(price);
 
-                if (stockText) {
-                    stockText.textContent = stock > 0
-                        ? 'Stok varian ini: ' + stock + ' pcs'
-                        : 'Stok varian ini habis';
-                }
 
                 if (quantityHint) {
                     quantityHint.textContent =
