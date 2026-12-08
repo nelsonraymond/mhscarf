@@ -143,8 +143,6 @@
                                         <h3 class="font-medium text-sm text-ink truncate">{{ $item->product_name }}</h3>
                                         <div class="flex items-center space-x-2 text-xs text-muted mt-0.5 flex-wrap">
                                             <span>Varian: <strong class="text-ink">{{ $item->variant_name }}</strong></span>
-                                            <span>•</span>
-                                            <span class="font-mono text-[11px]">{{ $item->sku }}</span>
                                         </div>
                                         <p class="text-xs text-muted mt-0.5">
                                             {{ $item->quantity }} x {{ $item->formattedUnitPrice() }}
@@ -159,7 +157,7 @@
         @else
             <a href="{{ route('reviews.create', $item) }}"
                 class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-pink-deep text-pink-deep hover:bg-pink-soft/30 text-xs font-medium transition">
-                <span aria-hidden="true">★</span> Beri Ulasan
+                <span aria-hidden="true"></span> Beri Ulasan
             </a>
         @endif
     </div>

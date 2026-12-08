@@ -15,18 +15,18 @@
             'mobile'  => 'images/hero/mobile/hero-2.webp',
         ],
         [
-            'file'    => 'images/hero/hero-1.webp',
-            'mobile'  => 'images/hero/mobile/hero-1.webp',
+            'file'    => 'images/hero/hero-3.webp',
+            'mobile'  => 'images/hero/mobile/hero-3.webp',
         ],
 
     ];
 @endphp
 
 
-   <x-promo-popup image="{{ asset('images/promo-okt.webp') }}"
+   <x-promo-popup image="{{ asset('images/mhsccarf-popup-new-collection.webp') }}"
                :link="route('shop.index')"
-               alt="Promo Oktober"
-               key="promo-oktober-2026"
+               alt="Promo MH Scarf New Collection"
+               key="promo-popup-2025-06"
                :delay="1000" />
 
 <style>

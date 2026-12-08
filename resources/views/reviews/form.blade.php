@@ -21,7 +21,6 @@
         </nav>
 
         <div class="mb-6">
-            <p class="text-[11px] uppercase tracking-[0.2em] text-pink-mauve font-semibold mb-1">Ulasan Produk</p>
             <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink">{{ $review ? 'Edit ulasan Anda' : 'Bagaimana produk Anda?' }}</h1>
         </div>
 

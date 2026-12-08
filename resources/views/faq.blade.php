@@ -99,7 +99,6 @@
 
         {{-- Header --}}
         <div class="mb-8">
-            <p class="text-[11px] uppercase tracking-[0.2em] text-pink-mauve font-semibold mb-1">Pusat Bantuan</p>
             <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink">Pertanyaan yang Sering Diajukan</h1>
             <p class="text-sm text-muted mt-1.5">Temukan jawaban seputar pemesanan, pembayaran, pengiriman, dan pengembalian.</p>
         </div>

@@ -1,8 +1,8 @@
 @props([
-    'image' => asset('images/promo-okt.webp'),
+    'image' => asset('images/mhsccarf-popup-new-collection.webp'),
     'link' => route('shop.index'),
-    'alt' => 'Promo MH Scarf',
-    'key' => 'mh-promo-popup',
+    'alt' => 'Promo MH Scarf New Collection',
+    'key' => 'promo-popup-2025-06',
     'delay' => 600,
 ])
 
