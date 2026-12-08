@@ -111,6 +111,10 @@
 
                         <div class="space-y-4">
                             <p class="text-xs text-muted">Tarif dihitung dari alamat dan berat seluruh produk di keranjang.</p>
+                            <div id="shipping-message" role="status" aria-live="polite"
+                                class="rounded-lg bg-cream px-3 py-2 text-xs text-muted {{ $shippingWeightError ? 'text-rose-600' : 'hidden' }}">
+                                {{ $shippingWeightError }}
+                            </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label for="shipping-destination" class="block text-xs font-medium text-muted mb-1">Kelurahan / tujuan terverifikasi</label>
@@ -413,11 +417,10 @@
 
     <script type="module">
     import { syncCheckoutSubmitButtons } from @json(asset('js/checkout-state.js'));
-    document.addEventListener('DOMContentLoaded', function () {
+    function initializeCheckoutShipping() {
         var subtotal = {{ (int) $subtotal }};
         var state = { cost: 0, discount: 0, code: '', quoteToken: '', quoteExpiresAt: 0 };
         var form = document.getElementById('checkout-form');
-        var addressRadios = document.querySelectorAll('input[name="address_id"]');
         var destination = document.getElementById('shipping-destination');
         var courier = document.getElementById('shipping-courier');
         var calculateButton = document.getElementById('shipping-calculate');
@@ -532,10 +535,10 @@
             applied.classList.remove('flex');
             renderTotal();
         }
-        async function loadDestinations() {
+        async function loadDestinations(addressId) {
             clearQuote();
             clearVoucher();
-            var addressId = selectedAddressId();
+            addressId = String(addressId || selectedAddressId() || '');
             destinationsLoading = !!addressId;
             courier.value = '';
             destination.disabled = true;
@@ -669,6 +672,7 @@
                 });
                 renderQuotes(validQuotes);
                 setShippingMessage(validQuotes.length
+                    ? validQuotes.length + ' pilihan layanan tersedia.'
                     : 'Tidak ada tarif ongkir valid untuk rute ini. Coba kurir lain.', validQuotes.length === 0);
             } catch (error) {
                 if (requestId !== shippingRequestId) return;
@@ -712,8 +716,10 @@
             }
         }
 
-        addressRadios.forEach(function (radio) {
-            radio.addEventListener('change', loadDestinations);
+        form.addEventListener('change', function (event) {
+            if (event.target.matches('input[name="address_id"]')) {
+                loadDestinations(event.target.value);
+            }
         });
         destination.addEventListener('change', function () {
             clearQuote();
@@ -739,7 +745,14 @@
         form.addEventListener('checkout:state-change', renderTotal);
 
         renderTotal();
-        if (selectedAddressId()) loadDestinations();
-    });
+        var initialAddressId = selectedAddressId();
+        if (initialAddressId) loadDestinations(initialAddressId);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializeCheckoutShipping, { once: true });
+    } else {
+        initializeCheckoutShipping();
+    }
     </script>
 </x-layouts.app>

@@ -87,6 +87,52 @@ class RajaOngkirShippingTest extends TestCase
         $this->assertSame(17620, $matches[0]['id']);
     }
 
+    public function test_destination_endpoint_returns_verified_matches_for_selected_address(): void
+    {
+        $user = User::factory()->customer()->create();
+        $address = $this->customerAddress($user);
+        Http::fake([
+            '*/destination/domestic-destination*' => Http::response($this->destinationResponse([
+                $this->destination(17620, 'MENTENG', 'MENTENG', 'JAKARTA PUSAT', 'DKI JAKARTA', '10310'),
+            ]), 200),
+        ]);
+
+        $this->actingAs($user)->postJson(route('checkout.shipping.destinations'), [
+            'address_id' => $address->id,
+        ])->assertOk()
+            ->assertJsonCount(1, 'destinations')
+            ->assertJsonPath('destinations.0.id', 17620);
+
+        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), '/destination/domestic-destination?search=Menteng')
+            && $request->hasHeader('key', 'raja-test-secret'));
+    }
+
+    public function test_destination_endpoint_returns_503_when_provider_fails(): void
+    {
+        $user = User::factory()->customer()->create();
+        $address = $this->customerAddress($user);
+        Http::fake([
+            '*/destination/domestic-destination*' => Http::response([], 503),
+        ]);
+
+        $this->actingAs($user)->postJson(route('checkout.shipping.destinations'), [
+            'address_id' => $address->id,
+        ])->assertStatus(503)->assertJsonStructure(['message']);
+    }
+
+    public function test_destination_endpoint_returns_validation_error_when_address_has_no_search_location(): void
+    {
+        $user = User::factory()->customer()->create();
+        $address = $this->customerAddress($user);
+        $address->update(['village' => '', 'postal_code' => '']);
+
+        $this->actingAs($user)->postJson(route('checkout.shipping.destinations'), [
+            'address_id' => $address->id,
+        ])->assertUnprocessable()->assertJsonValidationErrors('address_id');
+
+        Http::assertNothingSent();
+    }
+
     public function test_calculation_parses_actual_service_fields_and_posts_form_parameters(): void
     {
         Http::fake([
